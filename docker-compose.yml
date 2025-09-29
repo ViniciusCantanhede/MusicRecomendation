@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    image: recomendacao-api:latest
+    container_name: recomendacao_api
+    ports:
+      - "8000:8000"
+      - "8888:8888"
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - ./top50MusicFrom2010-2019.csv:/app/top50MusicFrom2010-2019.csv:ro
+      - ./app:/app/app:ro
+      - ./analisys.ipynb:/app/analisys.ipynb:rw
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
+
